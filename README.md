@@ -41,5 +41,6 @@ Opsi `--workers 1` menjalankan ketiga percobaan secara berurutan. Rincian seed, 
 | Putri Cahaya Lestari | 04231072 |
 | Hendra Firmansyah | 04231038 |
 | Nur Rahmad | 04231070 |
+| Ricky Alfian Ronaldo | 04221045 |
 
 Sumber data: [AI4I 2020 Predictive Maintenance Dataset (UCI 601)](https://doi.org/10.24432/C5HS5C).
