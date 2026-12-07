@@ -7,7 +7,7 @@
     {
       "nim": "04231072",
       "name": "Putri Cahaya Lestari",
-      "proposed_role": "Pengolahan data, EDA, preprocessing, dan dokumentasi"
+      "proposed_role": "Pengolahan data, preprocessing, integrasi Streamlit, dan deployment"
     },
     {
       "nim": "04231038",
@@ -22,7 +22,7 @@
     {
       "nim": "04221045",
       "name": "Ricky Alfian Ronaldo",
-      "proposed_role": "Fuzzy Inference System, integrasi Streamlit, dan deployment"
+      "proposed_role": "Fuzzy Inference System (Mamdani) dan penyusunan laporan"
     }
   ]
 }
