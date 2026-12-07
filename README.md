@@ -2,6 +2,8 @@
 
 Tugas Besar Kecerdasan Buatan, Kelompok 1 Kelas B, Institut Teknologi Kalimantan. Proyek ini menggunakan dataset AI4I 2020 untuk mengenali kegagalan mesin dari jenis produk dan lima variabel operasi, lalu memetakan probabilitas kegagalan menjadi prioritas perawatan menggunakan Fuzzy Inference System (Mamdani).
 
+**Dashboard Publik:** https://tubes-kecerdasan-buatan-kelompok-1-t5netk9wmwd66awjcuzdty.streamlit.app/
+
 | Progres | Ringkasan | Berkas & Artefak |
 | --- | --- | --- |
 | Minggu 12 | EDA dan Baseline MLP | [Laporan W12](W12/M12_Kelompok_1_B.pdf), [data dan artefak W12](W12/README.md) |
