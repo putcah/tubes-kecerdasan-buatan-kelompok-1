@@ -76,7 +76,7 @@ menu = [
     'Model Comparison',
 ]
 page = st.sidebar.radio('Halaman', menu)
-st.sidebar.success('Progres lengkap · W12–W15')
+st.sidebar.success('Sistem siap digunakan')
 st.sidebar.caption('Baseline · GA · PSO · Fuzzy · Evaluasi Test')
 st.sidebar.caption(f"Kelas: {cfg['class']}")
 
@@ -159,7 +159,7 @@ elif page == 'Dataset Explorer':
     )
 
 elif page == 'Neural Network':
-    st.subheader('Baseline MLP · hasil validasi (W12)')
+    st.subheader('Baseline MLP · hasil validasi')
     st.code(
         f"6 variabel → 8 input hasil encoding → Dense 32 ReLU → Dense 16 ReLU → output biner\n"
         f"Adam · lr 0.001 · batch 128 · L2 0.0001 · seed {meta['seed']}\n"
@@ -177,15 +177,15 @@ elif page == 'Neural Network':
 
 elif page == 'Prediction / Simulation':
     st.subheader('Simulasi Prediksi & Prioritas Perawatan')
-    model_options = ['Baseline MLP (W12)']
+    model_options = ['Baseline MLP']
     if pso_bundle is not None:
-        model_options = ['C · PSO + NN (Terbaik Validasi)', 'D · GA + PSO + NN', 'Baseline MLP (W12)']
+        model_options = ['C · PSO + NN (Terbaik Validasi)', 'D · GA + PSO + NN', 'Baseline MLP']
     chosen_model = st.selectbox('Model prediksi', model_options)
     mode = st.radio('Cara input', ['Manual', 'Upload CSV'], horizontal=True)
 
     def infer(frame):
         clean = validate_inputs(frame, df)
-        if chosen_model == 'Baseline MLP (W12)' or pso_bundle is None:
+        if chosen_model == 'Baseline MLP' or pso_bundle is None:
             probability = bundle['pipeline'].predict_proba(clean)[:, 1]
             threshold = bundle['threshold']
         else:
@@ -240,7 +240,7 @@ elif page == 'Prediction / Simulation':
                 st.error(f'Periksa CSV: {exc}')
 
 elif page == 'GA Optimization':
-    st.subheader('Seleksi fitur dengan Genetic Algorithm (W13)')
+    st.subheader('Seleksi fitur dengan Genetic Algorithm')
     if not (GA_DIR / 'summary.json').exists():
         st.info('Jalankan eksperimen GA untuk menghasilkan ringkasan dan grafik.')
         st.code('python -m src.ga_feature_selection')
@@ -297,7 +297,7 @@ elif page == 'GA Optimization':
         st.json(summary['config'])
 
 elif page == 'PSO Optimization':
-    st.subheader('Optimasi Hyperparameter MLP dengan PSO (W14)')
+    st.subheader('Optimasi Hyperparameter MLP dengan PSO')
     if not (PSO_DIR / 'summary.json').exists():
         st.info('Jalankan eksperimen PSO untuk menghasilkan ringkasan dan grafik.')
         st.code('python -m src.pso_optimization')
@@ -329,7 +329,7 @@ elif page == 'PSO Optimization':
         st.json(pso_sum['config'])
 
 elif page == 'Fuzzy Inference':
-    st.subheader('Sistem Inferensi Fuzzy Mamdani (W15)')
+    st.subheader('Sistem Inferensi Fuzzy Mamdani')
     st.write(
         'FIS mengubah keluaran probabilitas kegagalan dari Neural Network bersama nilai **Tool wear** dan **Torque** '
         'menjadi skor prioritas perawatan (`0–100`) menggunakan metode **Mamdani** (operator `min`, agregasi `max`, '
@@ -391,7 +391,7 @@ elif page == 'Model Comparison':
             hide_index=True,
             width='stretch',
         )
-        with st.expander('Detail validasi setiap seed (W14)'):
+        with st.expander('Detail validasi setiap seed'):
             st.dataframe(pd.read_csv(PSO_DIR / 'comparison.csv'), hide_index=True, width='stretch')
 
     if (FUZZY_DIR / 'test_comparison.csv').exists():
