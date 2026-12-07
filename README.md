@@ -48,10 +48,11 @@ python -m src.evaluate_test
 
 ## Anggota
 
-| Nama | NIM |
-| --- | --- |
-| Putri Cahaya Lestari | 04231072 |
-| Hendra Firmansyah | 04231038 |
-| Nur Rahmad | 04231070 |
+| Nama | NIM | Tanggung Jawab |
+| --- | --- | --- |
+| Putri Cahaya Lestari | 04231072 | Pengolahan data, laporan eksplorasi, dan pengembangan GA |
+| Hendra Firmansyah | 04231038 | Neural Network, PSO, dan evaluasi model |
+| Nur Rahmad | 04231070 | Fuzzy Logic, dashboard, dan deployment |
+| Ricky Alfian Ronaldo | 04221045 | Fuzzy Inference System, integrasi Streamlit, dan deployment |
 
 Sumber data: [AI4I 2020 Predictive Maintenance Dataset (UCI 601)](https://doi.org/10.24432/C5HS5C).
