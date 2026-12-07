@@ -7,17 +7,17 @@
     {
       "nim": "04231072",
       "name": "Putri Cahaya Lestari",
-      "proposed_role": "Pengolahan data, laporan eksplorasi, dan pengembangan GA"
+      "proposed_role": "Pengolahan data, EDA, preprocessing, dan dokumentasi"
     },
     {
       "nim": "04231038",
       "name": "Hendra Firmansyah",
-      "proposed_role": "Neural Network, PSO, dan evaluasi model"
+      "proposed_role": "Seleksi fitur Genetic Algorithm (GA) dan analisis fitur"
     },
     {
       "nim": "04231070",
       "name": "Nur Rahmad",
-      "proposed_role": "Fuzzy Logic, dashboard, dan deployment"
+      "proposed_role": "Neural Network, optimasi PSO, dan evaluasi model"
     },
     {
       "nim": "04221045",

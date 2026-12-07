@@ -50,9 +50,9 @@ python -m src.evaluate_test
 
 | Nama | NIM | Tanggung Jawab |
 | --- | --- | --- |
-| Putri Cahaya Lestari | 04231072 | Pengolahan data, laporan eksplorasi, dan pengembangan GA |
-| Hendra Firmansyah | 04231038 | Neural Network, PSO, dan evaluasi model |
-| Nur Rahmad | 04231070 | Fuzzy Logic, dashboard, dan deployment |
+| Putri Cahaya Lestari | 04231072 | Pengolahan data, EDA, preprocessing, dan dokumentasi |
+| Hendra Firmansyah | 04231038 | Seleksi fitur Genetic Algorithm (GA) dan analisis fitur |
+| Nur Rahmad | 04231070 | Neural Network, optimasi PSO, dan evaluasi model |
 | Ricky Alfian Ronaldo | 04221045 | Fuzzy Inference System, integrasi Streamlit, dan deployment |
 
 Sumber data: [AI4I 2020 Predictive Maintenance Dataset (UCI 601)](https://doi.org/10.24432/C5HS5C).
