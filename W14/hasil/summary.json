@@ -1,0 +1,851 @@
+{
+  "dataset_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "config": {
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "particles": 8,
+    "iterations": 10,
+    "w": 0.7,
+    "c1": 1.5,
+    "c2": 1.5,
+    "batch_choices": [
+      32,
+      64,
+      128
+    ],
+    "bounds": {
+      "log_lr": [
+        -4.0,
+        -2.0
+      ],
+      "hidden_units": [
+        16.0,
+        128.0
+      ],
+      "dropout": [
+        0.0,
+        0.5
+      ],
+      "batch_idx": [
+        0.0,
+        2.0
+      ]
+    },
+    "baseline_hyperparams": {
+      "learning_rate": 0.001,
+      "hidden_units": 32,
+      "dropout": 0.0,
+      "batch_size": 128
+    }
+  },
+  "aggregate": {
+    "A · Baseline NN": {
+      "accuracy": {
+        "mean": 0.9623333333333334,
+        "std": 0.007251436639269065
+      },
+      "precision": {
+        "mean": 0.33289489626394114,
+        "std": 0.052891759470544565
+      },
+      "recall": {
+        "mean": 0.6370370370370371,
+        "std": 0.0559246995205241
+      },
+      "f1": {
+        "mean": 0.43491283790764546,
+        "std": 0.04545749100508075
+      },
+      "average_precision": {
+        "mean": 0.5009898873404927,
+        "std": 0.0636675685128625
+      },
+      "roc_auc": {
+        "mean": 0.9413204508856682,
+        "std": 0.007098763028803325
+      },
+      "feature_count": {
+        "mean": 6.0,
+        "std": 0.0
+      },
+      "fit_seconds": {
+        "mean": 1.9130748333215404,
+        "std": 0.6605137378264874
+      },
+      "search_seconds": {
+        "mean": 1.9130748333215404,
+        "std": 0.6605137378264874
+      }
+    },
+    "B · GA + NN": {
+      "accuracy": {
+        "mean": 0.9663333333333334,
+        "std": 0.01012834306949237
+      },
+      "precision": {
+        "mean": 0.3746397367892695,
+        "std": 0.07774321271859924
+      },
+      "recall": {
+        "mean": 0.6148148148148148,
+        "std": 0.09251848886516148
+      },
+      "f1": {
+        "mean": 0.45650549964966997,
+        "std": 0.04260991392348421
+      },
+      "average_precision": {
+        "mean": 0.47283773759048103,
+        "std": 0.07397409467509174
+      },
+      "roc_auc": {
+        "mean": 0.942415458937198,
+        "std": 0.007039779848364887
+      },
+      "feature_count": {
+        "mean": 5.333333333333333,
+        "std": 1.1547005383792517
+      },
+      "fit_seconds": {
+        "mean": 2.1456451333360747,
+        "std": 1.113134192018214
+      },
+      "search_seconds": {
+        "mean": 2.1456451333360747,
+        "std": 1.113134192018214
+      }
+    },
+    "C · PSO + NN": {
+      "accuracy": {
+        "mean": 0.9865,
+        "std": 0.0017320508075688791
+      },
+      "precision": {
+        "mean": 0.73070987654321,
+        "std": 0.09294877480140747
+      },
+      "recall": {
+        "mean": 0.6666666666666666,
+        "std": 0.0888888888888889
+      },
+      "f1": {
+        "mean": 0.6893585717115128,
+        "std": 0.015430248223097567
+      },
+      "average_precision": {
+        "mean": 0.6999641129744895,
+        "std": 0.06506111727717638
+      },
+      "roc_auc": {
+        "mean": 0.9509557639480913,
+        "std": 0.01689688424702432
+      },
+      "feature_count": {
+        "mean": 6.0,
+        "std": 0.0
+      },
+      "fit_seconds": {
+        "mean": 3.734909699987232,
+        "std": 1.1910430407470287
+      },
+      "search_seconds": {
+        "mean": 253.66557206666525,
+        "std": 25.409127854324883
+      }
+    },
+    "D · GA + PSO + NN": {
+      "accuracy": {
+        "mean": 0.984,
+        "std": 0.0037749172176354076
+      },
+      "precision": {
+        "mean": 0.6411630929174789,
+        "std": 0.10355301370072327
+      },
+      "recall": {
+        "mean": 0.7037037037037037,
+        "std": 0.04625924443258073
+      },
+      "f1": {
+        "mean": 0.6668647256882552,
+        "std": 0.051990776107653305
+      },
+      "average_precision": {
+        "mean": 0.6936014520196586,
+        "std": 0.07447738263940727
+      },
+      "roc_auc": {
+        "mean": 0.9523197878185091,
+        "std": 0.015053319672510734
+      },
+      "feature_count": {
+        "mean": 5.333333333333333,
+        "std": 1.1547005383792517
+      },
+      "fit_seconds": {
+        "mean": 3.4620447333242432,
+        "std": 1.5677655312667595
+      },
+      "search_seconds": {
+        "mean": 235.16685566667002,
+        "std": 27.372741671661924
+      }
+    }
+  },
+  "selected_pso": {
+    "model": "DropoutMLP (class-weighted)",
+    "seed": 33,
+    "threshold": 0.5,
+    "hidden_layers": [
+      77,
+      38
+    ],
+    "learning_rate": 0.01,
+    "dropout": 0.0168,
+    "batch_size": 32,
+    "input_dimension": 8,
+    "parameter_count": 3696,
+    "epochs_run": 86,
+    "best_epoch": 66,
+    "fit_seconds": 4.860766899975715,
+    "features": [
+      "Type",
+      "Air temperature [K]",
+      "Process temperature [K]",
+      "Rotational speed [rpm]",
+      "Torque [Nm]",
+      "Tool wear [min]"
+    ],
+    "validation": {
+      "accuracy": 0.9875,
+      "precision": 0.75,
+      "recall": 0.6666666666666666,
+      "f1": 0.7058823529411765,
+      "balanced_accuracy": 0.8307757885763001,
+      "average_precision": 0.6950646429589824,
+      "roc_auc": 0.9488718385905086,
+      "log_loss": 0.06729526631016394,
+      "confusion_matrix": [
+        [
+          1945,
+          10
+        ],
+        [
+          15,
+          30
+        ]
+      ]
+    },
+    "search_seconds": 227.7502109000052,
+    "unique_evaluations": 80
+  },
+  "selected_ga_pso": {
+    "model": "DropoutMLP (class-weighted)",
+    "seed": 33,
+    "threshold": 0.5,
+    "hidden_layers": [
+      77,
+      38
+    ],
+    "learning_rate": 0.01,
+    "dropout": 0.0168,
+    "batch_size": 32,
+    "input_dimension": 8,
+    "parameter_count": 3696,
+    "epochs_run": 86,
+    "best_epoch": 66,
+    "fit_seconds": 4.774450399971101,
+    "features": [
+      "Type",
+      "Air temperature [K]",
+      "Process temperature [K]",
+      "Rotational speed [rpm]",
+      "Torque [Nm]",
+      "Tool wear [min]"
+    ],
+    "validation": {
+      "accuracy": 0.9875,
+      "precision": 0.75,
+      "recall": 0.6666666666666666,
+      "f1": 0.7058823529411765,
+      "balanced_accuracy": 0.8307757885763001,
+      "average_precision": 0.6950646429589824,
+      "roc_auc": 0.9488718385905086,
+      "log_loss": 0.06729526631016394,
+      "confusion_matrix": [
+        [
+          1945,
+          10
+        ],
+        [
+          15,
+          30
+        ]
+      ]
+    },
+    "search_seconds": 234.14578769999207,
+    "unique_evaluations": 80
+  },
+  "runs": [
+    {
+      "seed": 11,
+      "baseline": {
+        "model": "DropoutMLP (class-weighted)",
+        "seed": 11,
+        "threshold": 0.5,
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "learning_rate": 0.001,
+        "dropout": 0.0,
+        "batch_size": 128,
+        "input_dimension": 8,
+        "parameter_count": 833,
+        "epochs_run": 110,
+        "best_epoch": 90,
+        "fit_seconds": 2.1292182999895886,
+        "features": [
+          "Type",
+          "Air temperature [K]",
+          "Process temperature [K]",
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          "Tool wear [min]"
+        ],
+        "validation": {
+          "accuracy": 0.9625,
+          "precision": 0.3170731707317073,
+          "recall": 0.5777777777777777,
+          "f1": 0.4094488188976378,
+          "balanced_accuracy": 0.7745666382495027,
+          "average_precision": 0.5123451267863595,
+          "roc_auc": 0.9399715828360329,
+          "log_loss": 0.09559184599919004,
+          "confusion_matrix": [
+            [
+              1899,
+              56
+            ],
+            [
+              19,
+              26
+            ]
+          ]
+        }
+      },
+      "ga_nn": {
+        "model": "DropoutMLP (class-weighted)",
+        "seed": 11,
+        "threshold": 0.5,
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "learning_rate": 0.001,
+        "dropout": 0.0,
+        "batch_size": 128,
+        "input_dimension": 4,
+        "parameter_count": 705,
+        "epochs_run": 110,
+        "best_epoch": 90,
+        "fit_seconds": 1.8914875000191387,
+        "features": [
+          "Air temperature [K]",
+          "Process temperature [K]",
+          "Torque [Nm]",
+          "Tool wear [min]"
+        ],
+        "validation": {
+          "accuracy": 0.9745,
+          "precision": 0.4423076923076923,
+          "recall": 0.5111111111111111,
+          "f1": 0.4742268041237113,
+          "balanced_accuracy": 0.7481386757601591,
+          "average_precision": 0.4278886775363245,
+          "roc_auc": 0.9432566069906224,
+          "log_loss": 0.0968610420577559,
+          "confusion_matrix": [
+            [
+              1926,
+              29
+            ],
+            [
+              22,
+              23
+            ]
+          ]
+        }
+      },
+      "pso_nn": {
+        "model": "DropoutMLP (class-weighted)",
+        "seed": 11,
+        "threshold": 0.5,
+        "hidden_layers": [
+          101,
+          50
+        ],
+        "learning_rate": 0.0034123731557643006,
+        "dropout": 0.127,
+        "batch_size": 32,
+        "input_dimension": 8,
+        "parameter_count": 6060,
+        "epochs_run": 39,
+        "best_epoch": 19,
+        "fit_seconds": 2.487935999990441,
+        "features": [
+          "Type",
+          "Air temperature [K]",
+          "Process temperature [K]",
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          "Tool wear [min]"
+        ],
+        "validation": {
+          "accuracy": 0.9875,
+          "precision": 0.8125,
+          "recall": 0.5777777777777777,
+          "f1": 0.6753246753246753,
+          "balanced_accuracy": 0.7873543620346689,
+          "average_precision": 0.6374912373097672,
+          "roc_auc": 0.9351974992895709,
+          "log_loss": 0.05952261847966236,
+          "confusion_matrix": [
+            [
+              1949,
+              6
+            ],
+            [
+              19,
+              26
+            ]
+          ]
+        },
+        "search_seconds": 254.71026309998706,
+        "unique_evaluations": 80
+      },
+      "ga_pso_nn": {
+        "model": "DropoutMLP (class-weighted)",
+        "seed": 11,
+        "threshold": 0.5,
+        "hidden_layers": [
+          54,
+          27
+        ],
+        "learning_rate": 0.00925140666455238,
+        "dropout": 0.0243,
+        "batch_size": 32,
+        "input_dimension": 4,
+        "parameter_count": 1783,
+        "epochs_run": 38,
+        "best_epoch": 18,
+        "fit_seconds": 1.7259889999986626,
+        "features": [
+          "Air temperature [K]",
+          "Process temperature [K]",
+          "Torque [Nm]",
+          "Tool wear [min]"
+        ],
+        "validation": {
+          "accuracy": 0.98,
+          "precision": 0.543859649122807,
+          "recall": 0.6888888888888889,
+          "f1": 0.6078431372549019,
+          "balanced_accuracy": 0.837794828076158,
+          "average_precision": 0.6184032544452746,
+          "roc_auc": 0.9392895709008242,
+          "log_loss": 0.08803673447689571,
+          "confusion_matrix": [
+            [
+              1929,
+              26
+            ],
+            [
+              14,
+              31
+            ]
+          ]
+        },
+        "search_seconds": 208.318934800016,
+        "unique_evaluations": 80
+      }
+    },
+    {
+      "seed": 22,
+      "baseline": {
+        "model": "DropoutMLP (class-weighted)",
+        "seed": 22,
+        "threshold": 0.5,
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "learning_rate": 0.001,
+        "dropout": 0.0,
+        "batch_size": 128,
+        "input_dimension": 8,
+        "parameter_count": 833,
+        "epochs_run": 133,
+        "best_epoch": 113,
+        "fit_seconds": 2.438438099983614,
+        "features": [
+          "Type",
+          "Air temperature [K]",
+          "Process temperature [K]",
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          "Tool wear [min]"
+        ],
+        "validation": {
+          "accuracy": 0.9695,
+          "precision": 0.3918918918918919,
+          "recall": 0.6444444444444445,
+          "f1": 0.48739495798319327,
+          "balanced_accuracy": 0.8107132708155727,
+          "average_precision": 0.5582157904377106,
+          "roc_auc": 0.9489968741119635,
+          "log_loss": 0.08992997230734291,
+          "confusion_matrix": [
+            [
+              1910,
+              45
+            ],
+            [
+              16,
+              29
+            ]
+          ]
+        }
+      },
+      "ga_nn": {
+        "model": "DropoutMLP (class-weighted)",
+        "seed": 22,
+        "threshold": 0.5,
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "learning_rate": 0.001,
+        "dropout": 0.0,
+        "batch_size": 128,
+        "input_dimension": 8,
+        "parameter_count": 833,
+        "epochs_run": 133,
+        "best_epoch": 113,
+        "fit_seconds": 3.3638795999868307,
+        "features": [
+          "Type",
+          "Air temperature [K]",
+          "Process temperature [K]",
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          "Tool wear [min]"
+        ],
+        "validation": {
+          "accuracy": 0.9695,
+          "precision": 0.3918918918918919,
+          "recall": 0.6444444444444445,
+          "f1": 0.48739495798319327,
+          "balanced_accuracy": 0.8107132708155727,
+          "average_precision": 0.5582157904377106,
+          "roc_auc": 0.9489968741119635,
+          "log_loss": 0.08992997230734291,
+          "confusion_matrix": [
+            [
+              1910,
+              45
+            ],
+            [
+              16,
+              29
+            ]
+          ]
+        }
+      },
+      "pso_nn": {
+        "model": "DropoutMLP (class-weighted)",
+        "seed": 22,
+        "threshold": 0.5,
+        "hidden_layers": [
+          75,
+          37
+        ],
+        "learning_rate": 0.004298570735956872,
+        "dropout": 0.2592,
+        "batch_size": 32,
+        "input_dimension": 8,
+        "parameter_count": 3525,
+        "epochs_run": 69,
+        "best_epoch": 49,
+        "fit_seconds": 3.85602619999554,
+        "features": [
+          "Type",
+          "Air temperature [K]",
+          "Process temperature [K]",
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          "Tool wear [min]"
+        ],
+        "validation": {
+          "accuracy": 0.9845,
+          "precision": 0.6296296296296297,
+          "recall": 0.7555555555555555,
+          "f1": 0.6868686868686869,
+          "balanced_accuracy": 0.8726626882637113,
+          "average_precision": 0.7673364586547187,
+          "roc_auc": 0.9687979539641943,
+          "log_loss": 0.07083096018015413,
+          "confusion_matrix": [
+            [
+              1935,
+              20
+            ],
+            [
+              11,
+              34
+            ]
+          ]
+        },
+        "search_seconds": 278.53624220000347,
+        "unique_evaluations": 80
+      },
+      "ga_pso_nn": {
+        "model": "DropoutMLP (class-weighted)",
+        "seed": 22,
+        "threshold": 0.5,
+        "hidden_layers": [
+          75,
+          37
+        ],
+        "learning_rate": 0.004298570735956872,
+        "dropout": 0.2592,
+        "batch_size": 32,
+        "input_dimension": 8,
+        "parameter_count": 3525,
+        "epochs_run": 69,
+        "best_epoch": 49,
+        "fit_seconds": 3.885694800002966,
+        "features": [
+          "Type",
+          "Air temperature [K]",
+          "Process temperature [K]",
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          "Tool wear [min]"
+        ],
+        "validation": {
+          "accuracy": 0.9845,
+          "precision": 0.6296296296296297,
+          "recall": 0.7555555555555555,
+          "f1": 0.6868686868686869,
+          "balanced_accuracy": 0.8726626882637113,
+          "average_precision": 0.7673364586547187,
+          "roc_auc": 0.9687979539641943,
+          "log_loss": 0.07083096018015413,
+          "confusion_matrix": [
+            [
+              1935,
+              20
+            ],
+            [
+              11,
+              34
+            ]
+          ]
+        },
+        "search_seconds": 263.035844500002,
+        "unique_evaluations": 80
+      }
+    },
+    {
+      "seed": 33,
+      "baseline": {
+        "model": "DropoutMLP (class-weighted)",
+        "seed": 33,
+        "threshold": 0.5,
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "learning_rate": 0.001,
+        "dropout": 0.0,
+        "batch_size": 128,
+        "input_dimension": 8,
+        "parameter_count": 833,
+        "epochs_run": 74,
+        "best_epoch": 54,
+        "fit_seconds": 1.1715680999914184,
+        "features": [
+          "Type",
+          "Air temperature [K]",
+          "Process temperature [K]",
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          "Tool wear [min]"
+        ],
+        "validation": {
+          "accuracy": 0.955,
+          "precision": 0.2897196261682243,
+          "recall": 0.6888888888888889,
+          "f1": 0.40789473684210525,
+          "balanced_accuracy": 0.8250071042909918,
+          "average_precision": 0.43240874479740776,
+          "roc_auc": 0.9349928957090082,
+          "log_loss": 0.12850737024271383,
+          "confusion_matrix": [
+            [
+              1879,
+              76
+            ],
+            [
+              14,
+              31
+            ]
+          ]
+        }
+      },
+      "ga_nn": {
+        "model": "DropoutMLP (class-weighted)",
+        "seed": 33,
+        "threshold": 0.5,
+        "hidden_layers": [
+          32,
+          16
+        ],
+        "learning_rate": 0.001,
+        "dropout": 0.0,
+        "batch_size": 128,
+        "input_dimension": 8,
+        "parameter_count": 833,
+        "epochs_run": 74,
+        "best_epoch": 54,
+        "fit_seconds": 1.1815683000022545,
+        "features": [
+          "Type",
+          "Air temperature [K]",
+          "Process temperature [K]",
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          "Tool wear [min]"
+        ],
+        "validation": {
+          "accuracy": 0.955,
+          "precision": 0.2897196261682243,
+          "recall": 0.6888888888888889,
+          "f1": 0.40789473684210525,
+          "balanced_accuracy": 0.8250071042909918,
+          "average_precision": 0.43240874479740776,
+          "roc_auc": 0.9349928957090082,
+          "log_loss": 0.12850737024271383,
+          "confusion_matrix": [
+            [
+              1879,
+              76
+            ],
+            [
+              14,
+              31
+            ]
+          ]
+        }
+      },
+      "pso_nn": {
+        "model": "DropoutMLP (class-weighted)",
+        "seed": 33,
+        "threshold": 0.5,
+        "hidden_layers": [
+          77,
+          38
+        ],
+        "learning_rate": 0.01,
+        "dropout": 0.0168,
+        "batch_size": 32,
+        "input_dimension": 8,
+        "parameter_count": 3696,
+        "epochs_run": 86,
+        "best_epoch": 66,
+        "fit_seconds": 4.860766899975715,
+        "features": [
+          "Type",
+          "Air temperature [K]",
+          "Process temperature [K]",
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          "Tool wear [min]"
+        ],
+        "validation": {
+          "accuracy": 0.9875,
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "balanced_accuracy": 0.8307757885763001,
+          "average_precision": 0.6950646429589824,
+          "roc_auc": 0.9488718385905086,
+          "log_loss": 0.06729526631016394,
+          "confusion_matrix": [
+            [
+              1945,
+              10
+            ],
+            [
+              15,
+              30
+            ]
+          ]
+        },
+        "search_seconds": 227.7502109000052,
+        "unique_evaluations": 80
+      },
+      "ga_pso_nn": {
+        "model": "DropoutMLP (class-weighted)",
+        "seed": 33,
+        "threshold": 0.5,
+        "hidden_layers": [
+          77,
+          38
+        ],
+        "learning_rate": 0.01,
+        "dropout": 0.0168,
+        "batch_size": 32,
+        "input_dimension": 8,
+        "parameter_count": 3696,
+        "epochs_run": 86,
+        "best_epoch": 66,
+        "fit_seconds": 4.774450399971101,
+        "features": [
+          "Type",
+          "Air temperature [K]",
+          "Process temperature [K]",
+          "Rotational speed [rpm]",
+          "Torque [Nm]",
+          "Tool wear [min]"
+        ],
+        "validation": {
+          "accuracy": 0.9875,
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "balanced_accuracy": 0.8307757885763001,
+          "average_precision": 0.6950646429589824,
+          "roc_auc": 0.9488718385905086,
+          "log_loss": 0.06729526631016394,
+          "confusion_matrix": [
+            [
+              1945,
+              10
+            ],
+            [
+              15,
+              30
+            ]
+          ]
+        },
+        "search_seconds": 234.14578769999207,
+        "unique_evaluations": 80
+      }
+    }
+  ]
+}

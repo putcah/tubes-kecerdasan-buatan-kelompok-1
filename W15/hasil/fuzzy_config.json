@@ -1,0 +1,13 @@
+{
+  "method": "Mamdani",
+  "and_operator": "min",
+  "aggregation": "max",
+  "defuzzification": "centroid",
+  "rules_count": 18,
+  "thresholds": {
+    "Normal": "< 30",
+    "Inspection": "30 - 54.99",
+    "Maintenance": "55 - 77.99",
+    "Critical": ">= 78"
+  }
+}
