@@ -112,10 +112,6 @@ if page == 'Overview':
         'lalu mengubah probabilitas model bersama tool wear dan torque menjadi prioritas perawatan berbasis Fuzzy Mamdani.'
     )
     st.code('UCI → preprocessing → GA → PSO → Dropout MLP → Fuzzy Mamdani → Streamlit', language=None)
-    st.info(
-        'Seluruh komponen sistem (EDA, Baseline MLP, GA Feature Selection, PSO Hyperparameter Optimization, '
-        'Fuzzy Inference System, dan Evaluasi Test) sudah lengkap dan tersedia pada menu di sebelah kiri.'
-    )
     st.subheader('Anggota dan tanggung jawab')
     st.dataframe(
         pd.DataFrame(cfg['members']).rename(columns={'nim': 'NIM', 'name': 'Nama', 'proposed_role': 'Tanggung jawab'}),
