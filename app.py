@@ -185,7 +185,8 @@ elif page == 'Prediction / Simulation':
             probability = bundle['pipeline'].predict_proba(clean)[:, 1]
             threshold = bundle['threshold']
         else:
-            entry = pso_bundle[chosen_model]
+            model_key = chosen_model.replace(' (Terbaik Validasi)', '')
+            entry = pso_bundle[model_key]
             feats = entry['meta']['features']
             probability = entry['pipeline'].predict_proba(clean[feats])[:, 1]
             threshold = entry['meta'].get('threshold', 0.5)
