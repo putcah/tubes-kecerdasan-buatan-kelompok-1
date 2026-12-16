@@ -1,0 +1,42 @@
+{
+  "TWF": {
+    "label": "Tool Wear Failure (Keausan Pahat)",
+    "train_positives": 26,
+    "val_positives": 10,
+    "val_precision": 0.07142857142857142,
+    "val_recall": 0.3,
+    "val_f1": 0.11538461538461539
+  },
+  "HDF": {
+    "label": "Heat Dissipation Failure (Disipasi Panas)",
+    "train_positives": 115,
+    "val_positives": 0,
+    "val_precision": 0.0,
+    "val_recall": 0.0,
+    "val_f1": 0.0
+  },
+  "PWF": {
+    "label": "Power Failure (Kegagalan Daya)",
+    "train_positives": 66,
+    "val_positives": 19,
+    "val_precision": 0.2345679012345679,
+    "val_recall": 1.0,
+    "val_f1": 0.38
+  },
+  "OSF": {
+    "label": "Overstrain Failure (Beban Berlebih)",
+    "train_positives": 60,
+    "val_positives": 17,
+    "val_precision": 0.4722222222222222,
+    "val_recall": 1.0,
+    "val_f1": 0.6415094339622641
+  },
+  "RNF": {
+    "label": "Random Failure (Kegagalan Acak)",
+    "train_positives": 14,
+    "val_positives": 5,
+    "val_precision": 0.0,
+    "val_recall": 0.0,
+    "val_f1": 0.0
+  }
+}

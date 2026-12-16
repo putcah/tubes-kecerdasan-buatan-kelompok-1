@@ -3,9 +3,18 @@ import os
 os.environ.setdefault('MPLCONFIGDIR', '/tmp/tubes-kb-mpl')
 import json
 import joblib
+import numpy as np
 import pandas as pd
 import streamlit as st
-from src.common import ROOT, FEATURES, NUMERIC, TARGET, load_data, splits, validate_inputs
+from sklearn.metrics import confusion_matrix
+from src.common import ROOT, FEATURES, NUMERIC, TARGET, EXCLUDED, load_data, splits, validate_inputs
+from src.failure_type_model import (
+    ARTIFACT_PATH as FAILURE_ARTIFACT_PATH,
+    FAILURE_LABELS,
+    FAILURE_TYPES,
+    predict_failure_types,
+    train_failure_type_models,
+)
 from src.fuzzy_inference import RULES_DESCRIPTION, evaluate_batch_fuzzy, evaluate_fuzzy
 
 st.set_page_config(page_title='K01 | Predictive Maintenance', page_icon='⚙️', layout='wide')
@@ -37,6 +46,13 @@ def pso_artifacts():
     return joblib.load(path) if path.exists() else None
 
 
+@st.cache_resource
+def failure_type_artifacts():
+    if FAILURE_ARTIFACT_PATH.exists():
+        return joblib.load(FAILURE_ARTIFACT_PATH)
+    return train_failure_type_models()
+
+
 @st.cache_data
 def ga_results():
     return json.loads((GA_DIR / 'summary.json').read_text(encoding='utf-8'))
@@ -61,6 +77,7 @@ except Exception as exc:
     st.stop()
 
 pso_bundle = pso_artifacts()
+ft_bundle = failure_type_artifacts()
 cfg = json.loads((ROOT / 'project.json').read_text(encoding='utf-8'))
 meta = bundle['metadata']
 val = meta['validation']
@@ -68,16 +85,16 @@ val = meta['validation']
 menu = [
     'Overview',
     'Dataset Explorer',
-    'Neural Network',
-    'Prediction / Simulation',
     'GA Optimization',
     'PSO Optimization',
+    'Neural Network',
     'Fuzzy Inference',
+    'Prediction / Simulation',
     'Model Comparison',
 ]
 page = st.sidebar.radio('Halaman', menu)
 st.sidebar.success('Sistem siap digunakan')
-st.sidebar.caption('Baseline · GA · PSO · Fuzzy · Evaluasi Test')
+st.sidebar.caption('Dataset · GA · PSO · NN · Fuzzy · Simulasi')
 st.sidebar.caption(f"Kelas: {cfg['class']}")
 
 
@@ -139,6 +156,27 @@ elif page == 'Dataset Explorer':
         'EDA seluruh data untuk audit deskriptif. Parameter scaler/imputer dan bobot kelas hanya dihitung dari train; '
         'test tidak dipakai memilih model.'
     )
+    st.subheader('Distribusi Tipe Kegagalan & Imbalance Data')
+    st.info(
+        f"Dataset memiliki **14 kolom**: 2 kolom identitas (`UDI`, `Product ID`), **6 fitur input operasional** "
+        f"(`Type` dan 5 sensor numerik), **1 target utama** (`Machine failure`: {int(df[TARGET].sum())} failure / "
+        f"{int((df[TARGET] == 0).sum())} non-failure), serta **5 kolom tipe kegagalan spesifik** (`TWF`, `HDF`, `PWF`, `OSF`, `RNF`)."
+    )
+    ft_counts = pd.DataFrame([
+        {
+            'Kode': ftype,
+            'Tipe Kegagalan': FAILURE_LABELS[ftype],
+            'Jumlah Kasus': int(df[ftype].sum()),
+            'Persentase Total': f"{df[ftype].mean():.2%}",
+            'Persentase dari Failure': f"{(df[ftype].sum() / max(df[TARGET].sum(), 1)):.2%}",
+        }
+        for ftype in FAILURE_TYPES
+    ])
+    c_ft1, c_ft2 = st.columns([1.3, 1])
+    with c_ft1:
+        st.dataframe(ft_counts, hide_index=True, width='stretch')
+    with c_ft2:
+        st.bar_chart(df[FAILURE_TYPES].sum())
     st.subheader('Split tetap berdasarkan UDI')
     st.dataframe(
         pd.DataFrame([
@@ -155,21 +193,67 @@ elif page == 'Dataset Explorer':
     )
 
 elif page == 'Neural Network':
-    st.subheader('Baseline MLP · hasil validasi')
-    st.code(
-        f"6 variabel → 8 input hasil encoding → Dense 32 ReLU → Dense 16 ReLU → output biner\n"
-        f"Adam · lr 0.001 · batch 128 · L2 0.0001 · seed {meta['seed']}\n"
-        f"Parameter: {meta['parameter_count']:,} · checkpoint epoch {meta['best_epoch']} · threshold 0.5",
-        language=None,
-    )
+    st.subheader('Evaluasi Neural Network & Penanganan Imbalance Data')
+    nn_options = ['Baseline MLP']
+    if pso_bundle is not None:
+        nn_options += ['C · PSO + NN', 'D · GA + PSO + NN']
+    chosen_nn = st.selectbox('Pilih arsitektur untuk dilihat metrik & confusion matrix validasinya', nn_options)
+
+    val_df = splits(df)['validation']
+    y_val = val_df[TARGET].to_numpy().astype(int)
+    if chosen_nn == 'Baseline MLP' or pso_bundle is None:
+        st.code(
+            f"6 variabel → 8 input hasil encoding → Dense 32 ReLU → Dense 16 ReLU → output biner\n"
+            f"Adam · lr 0.001 · batch 128 · L2 0.0001 · seed {meta['seed']}\n"
+            f"Parameter: {meta['parameter_count']:,} · checkpoint epoch {meta['best_epoch']} · threshold {bundle['threshold']}",
+            language=None,
+        )
+        nn_val = val
+        y_prob = bundle['pipeline'].predict_proba(val_df[FEATURES])[:, 1]
+        thresh = bundle['threshold']
+    else:
+        entry = pso_bundle[chosen_nn]
+        e_meta = entry['meta']
+        nn_val = e_meta['validation']
+        feats = e_meta['features']
+        thresh = e_meta.get('threshold', 0.5)
+        y_prob = entry['pipeline'].predict_proba(val_df[feats])[:, 1]
+        st.code(
+            f"{len(feats)} fitur ({', '.join(feats)}) → DropoutMLP {e_meta.get('hidden_layers', '-')} · "
+            f"dropout {e_meta.get('dropout', 0):.3f} · lr {e_meta.get('learning_rate', 0):.5f} · "
+            f"batch {e_meta.get('batch_size', '-')} · threshold {thresh}",
+            language=None,
+        )
+
     cols = st.columns(4)
     for c, key in zip(cols, ['accuracy', 'precision', 'recall', 'f1']):
-        c.metric(key.capitalize(), f'{val[key]:.4f}')
-    st.image(str(ROOT / 'W12/baseline/baseline_curves.png'), width='stretch')
-    st.write(f"Average precision: {val['average_precision']:.4f} · ROC AUC: {val['roc_auc']:.4f}")
-    st.write('Loss kurva ditampilkan tanpa bobot untuk membandingkan train/validation. Optimasi training menggunakan bobot kelas dari train.')
-    st.info('Untuk arsitektur Dropout MLP hasil optimasi PSO serta evaluasi pada test split, lihat menu PSO Optimization dan Model Comparison.')
-    st.json(meta)
+        c.metric(key.capitalize(), f'{nn_val[key]:.4f}')
+
+    tn, fp, fn, tp = confusion_matrix(y_val, (y_prob >= thresh).astype(int)).ravel()
+    cm_df = pd.DataFrame(
+        [[tn, fp], [fn, tp]],
+        index=['Aktual: Non-failure (0)', 'Aktual: Failure (1)'],
+        columns=['Prediksi: Non-failure (0)', 'Prediksi: Failure (1)'],
+    )
+    st.markdown('#### Confusion Matrix (Validation Split) & Penanganan Imbalance')
+    cm_c1, cm_c2 = st.columns([1.2, 1])
+    with cm_c1:
+        st.dataframe(cm_df, width='stretch')
+    with cm_c2:
+        st.write(
+            f"- **True Positive (TP):** {tp} | **False Negative (FN):** {fn}\n"
+            f"- **False Positive (FP):** {fp} | **True Negative (TN):** {tn}\n\n"
+            "Karena data *imbalanced* (~3,39% failure), training menggunakan **pembobotan kelas seimbang** "
+            "(*class-weighted loss*) pada split *train* agar model tidak bias memprediksi mayoritas non-failure."
+        )
+
+    if chosen_nn == 'Baseline MLP':
+        st.image(str(ROOT / 'W12/baseline/baseline_curves.png'), width='stretch')
+        st.write(f"Average precision: {val['average_precision']:.4f} · ROC AUC: {val['roc_auc']:.4f}")
+        st.write('Loss kurva ditampilkan tanpa bobot untuk membandingkan train/validation. Optimasi training menggunakan bobot kelas dari train.')
+        with st.expander('Metadata lengkap Baseline MLP'):
+            st.json(meta)
+    st.info('Untuk melihat pencarian hyperparameter PSO dan perbandingan keempat model pada test split, buka menu PSO Optimization dan Model Comparison.')
 
 elif page == 'Prediction / Simulation':
     st.subheader('Simulasi Prediksi & Prioritas Perawatan')
@@ -179,28 +263,38 @@ elif page == 'Prediction / Simulation':
     chosen_model = st.selectbox('Model prediksi', model_options)
     mode = st.radio('Cara input', ['Manual', 'Upload CSV'], horizontal=True)
 
-    def infer(frame):
-        clean = validate_inputs(frame, df)
+    def _predict_binary(frame):
         if chosen_model == 'Baseline MLP' or pso_bundle is None:
-            probability = bundle['pipeline'].predict_proba(clean)[:, 1]
+            probability = bundle['pipeline'].predict_proba(frame)[:, 1]
             threshold = bundle['threshold']
         else:
             model_key = chosen_model.replace(' (Terbaik Validasi)', '')
             entry = pso_bundle[model_key]
             feats = entry['meta']['features']
-            probability = entry['pipeline'].predict_proba(clean[feats])[:, 1]
+            probability = entry['pipeline'].predict_proba(frame[feats])[:, 1]
             threshold = entry['meta'].get('threshold', 0.5)
+        return probability, threshold
+
+    def infer(frame):
+        clean = validate_inputs(frame, df)
+        probability, threshold = _predict_binary(clean)
         fuzzy_df = evaluate_batch_fuzzy(
             probability,
             clean['Tool wear [min]'].to_numpy(),
             clean['Torque [Nm]'].to_numpy(),
         )
+        ft_df = predict_failure_types(ft_bundle, clean)
+        active_types = [
+            ', '.join([t for t in FAILURE_TYPES if ft_df.iloc[i][f'{t}_pred'] == 1]) or 'Tidak ada'
+            for i in range(len(clean))
+        ]
         return clean.assign(
             probability_failure=probability,
             predicted_failure=(probability >= threshold).astype(int),
+            predicted_failure_types=active_types,
             fuzzy_score=fuzzy_df['fuzzy_score'].to_numpy(),
             maintenance_priority=fuzzy_df['maintenance_priority'].to_numpy(),
-        )
+        ), ft_df
 
     if mode == 'Manual':
         with st.form('manual'):
@@ -216,21 +310,62 @@ elif page == 'Prediction / Simulation':
                 )
             submit = st.form_submit_button('Prediksi kondisi mesin', type='primary')
         if submit:
-            out = infer(pd.DataFrame([values]))
+            out, ft_df = infer(pd.DataFrame([values]))
             p = float(out.probability_failure.iloc[0])
+            is_fail = int(out.predicted_failure.iloc[0]) == 1
             f_score = float(out.fuzzy_score.iloc[0])
             f_label = str(out.maintenance_priority.iloc[0])
             c1, c2, c3 = st.columns(3)
             c1.metric('Probabilitas kegagalan', f'{p:.2%}')
-            c2.metric('Prediksi NN', 'Failure' if p >= 0.5 else 'Non-failure')
+            c2.metric('Prediksi NN', 'Failure' if is_fail else 'Non-failure')
             c3.metric('Skor Prioritas Fuzzy', f'{f_score:.2f} / 100')
             _show_priority_banner(f_label, f_score)
+
+            st.divider()
+            st.markdown('#### Klasifikasi Tipe Kegagalan Spesifik (`TWF`, `HDF`, `PWF`, `OSF`, `RNF`)')
+            ft_rows = pd.DataFrame([
+                {
+                    'Kode': ftype,
+                    'Tipe Kegagalan': FAILURE_LABELS[ftype],
+                    'Probabilitas': float(ft_df[f'{ftype}_prob'].iloc[0]),
+                    'Status': 'Terdeteksi (>= 50%)' if int(ft_df[f'{ftype}_pred'].iloc[0]) == 1 else 'Normal',
+                }
+                for ftype in FAILURE_TYPES
+            ]).sort_values('Probabilitas', ascending=False)
+            detected = ft_rows[ft_rows['Status'] != 'Normal']['Kode'].tolist()
+            if is_fail and detected:
+                st.warning(f"Indikasi tipe kegagalan dominan: **{', '.join(detected)}**")
+            elif is_fail:
+                st.info('Status utama terdeteksi **Failure**, namun belum ada tipe spesifik yang melewati threshold 50%. Lihat probabilitas tertinggi pada tabel di bawah.')
+            else:
+                st.caption('Prediksi utama menunjukkan kondisi **Non-failure**. Probabilitas risiko per tipe kegagalan tetap ditampilkan sebagai pemantauan.')
+            st.dataframe(
+                ft_rows.assign(Probabilitas=ft_rows['Probabilitas'].map('{:.2%}'.format)),
+                hide_index=True,
+                width='stretch',
+            )
+
+            st.markdown('#### Analisis Sensitivitas Parameter (*What-If* terhadap Probabilitas Failure)')
+            st.caption(
+                'Mengubah satu parameter dari nilai minimum hingga maksimum sambil mempertahankan input lainnya tetap, '
+                'untuk melihat fitur mana yang paling memengaruhi prediksi model.'
+            )
+            sens_cols = st.columns(2)
+            for idx, col_name in enumerate(NUMERIC):
+                grid = np.linspace(float(df[col_name].min()), float(df[col_name].max()), 40)
+                sweep = pd.DataFrame([values] * len(grid))
+                sweep[col_name] = grid
+                probs, _ = _predict_binary(sweep)
+                chart_df = pd.DataFrame({col_name: grid, 'Probabilitas Failure': probs}).set_index(col_name)
+                with sens_cols[idx % 2]:
+                    st.write(f'**Pengaruh `{col_name}`**')
+                    st.line_chart(chart_df, height=200)
     else:
         st.download_button('Unduh template CSV', df[FEATURES].head(3).to_csv(index=False), 'template_input.csv', 'text/csv')
         upload = st.file_uploader('CSV dengan enam kolom input', type='csv')
         if upload is not None:
             try:
-                result = infer(pd.read_csv(upload))
+                result, _ = infer(pd.read_csv(upload))
                 st.dataframe(result, hide_index=True, width='stretch')
                 st.download_button('Unduh hasil', result.to_csv(index=False), 'prediksi_maintenance.csv', 'text/csv')
             except (ValueError, KeyError, TypeError) as exc:
@@ -331,6 +466,12 @@ elif page == 'Fuzzy Inference':
         'FIS mengubah keluaran probabilitas kegagalan dari Neural Network bersama nilai **Tool wear** dan **Torque** '
         'menjadi skor prioritas perawatan (`0–100`) menggunakan metode **Mamdani** (operator `min`, agregasi `max`, '
         'defuzzifikasi **Centroid**).'
+    )
+    st.info(
+        '**Konteks Prediksi Periodik (Non-Time-Series):** Dataset `ai4i2020` berisi pengamatan berbasis indeks (`UDI`), '
+        'bukan *time-series* kontinu. Oleh karena itu, setiap evaluasi Fuzzy merepresentasikan **satu siklus inspeksi periodik** '
+        '(misalnya pengecekan per *shift* atau per *batch* produksi) untuk menentukan tindakan: '
+        '`Normal` (operasi lanjut), `Inspection` (pantau berkala), `Maintenance` (jadwalkan servis), atau `Critical` (hentikan mesin segera).'
     )
 
     st.markdown('#### Simulator Interaktif FIS')
